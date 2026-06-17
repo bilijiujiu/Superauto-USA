@@ -1,0 +1,17 @@
+<section data-section-id="{{ section.id }}" 
+         class="collection-products product-loop product-id">  
+  {%- liquid
+    assign block_width = 'two-half'
+    assign size = 360
+    assign sizes = '(min-width: 600px) 280px, (min-width: 768px) 360px, (min-width: 1220px) 220px, calc(100vw - 40px)'
+    for line_item in search.results
+      capture class
+        echo ' product-row recent'
+        if forloop.last
+          echo ' last'
+        endif
+      endcapture
+      render 'product.loop', product: line_item, block_width: block_width, layout_mobile: class, forloop_index0: forloop.index0, size: size, lazy: 'eager', sizes: sizes
+    endfor
+  -%}
+</section>

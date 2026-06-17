@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "market": "international"
+  },
+  "sections": {
+    "header": {
+      "settings": {
+        "logo": "shopify://shop_images/SuperAutoUSA_Website_Logo_7be481d2-4e00-4c8e-a3a1-71008e895e8e.png"
+      },
+      "blocks": {}
+    }
+  }
+}

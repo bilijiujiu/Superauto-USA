@@ -1,0 +1,146 @@
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+-%}
+
+<style>
+  #hero-video-{{ uid }} {
+    position: relative;
+    width: 100%;
+    height: {{ s.height_desktop }}vh;
+    min-height: 320px;
+    overflow: hidden;
+    display: flex;
+    align-items: {{ s.vertical_align }};
+    justify-content: {% if s.text_alignment == 'text-left' %}flex-start{% elsif s.text_alignment == 'text-right' %}flex-end{% else %}center{% endif %};
+    background: #000;
+  }
+  #hero-video-{{ uid }} .hero-video__media,
+  #hero-video-{{ uid }} .hero-video__overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #hero-video-{{ uid }} .hero-video__media {
+    object-fit: cover;
+    object-position: center;
+  }
+  #hero-video-{{ uid }} .hero-video__overlay {
+    background: {{ s.overlay_color }};
+    opacity: {{ s.overlay_opacity | divided_by: 100.0 }};
+  }
+  #hero-video-{{ uid }} .hero-video__content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    padding: 0 var(--master_spacing, 20px);
+    color: {{ s.text_color }};
+    text-align: {% if s.text_alignment == 'text-left' %}left{% elsif s.text_alignment == 'text-right' %}right{% else %}center{% endif %};
+  }
+  #hero-video-{{ uid }} .hero-video__content h2 {
+    color: {{ s.text_color }};
+    margin: 0 0 calc(var(--master_spacing, 20px) * 0.5);
+  }
+  #hero-video-{{ uid }} .hero-video__content p {
+    margin: 0 0 calc(var(--master_spacing, 20px) * 0.9);
+    font-size: var(--medium, 18px);
+    color: {{ s.text_color }};
+    opacity: 0.95;
+  }
+  @media only screen and (max-width: 600px) {
+    #hero-video-{{ uid }} { height: {{ s.height_mobile }}vh; }
+  }
+</style>
+
+<section id="hero-video-{{ uid }}" class="hero-video">
+  <video
+    class="hero-video__media"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="{{ 'hero-poster.jpg' | asset_url }}"
+    aria-hidden="true"
+    tabindex="-1">
+    <source src="{{ 'hero-video.mp4' | asset_url }}" type="video/mp4">
+  </video>
+
+  {%- if s.overlay_opacity > 0 -%}
+    <div class="hero-video__overlay"></div>
+  {%- endif -%}
+
+  {%- if s.heading != blank or s.subheading != blank or s.button_label != blank -%}
+    <div class="hero-video__content">
+      {%- if s.heading != blank -%}
+        <h2 class="{{ s.heading_level }}">{{ s.heading }}</h2>
+      {%- endif -%}
+      {%- if s.subheading != blank -%}
+        <p>{{ s.subheading }}</p>
+      {%- endif -%}
+      {%- if s.button_label != blank and s.button_link != blank -%}
+        <a href="{{ s.button_link }}" class="button">{{ s.button_label }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero video",
+  "tag": "section",
+  "class": "section-hero-video",
+  "settings": [
+    { "type": "paragraph", "content": "Uses the theme assets hero-video.mp4 and hero-poster.jpg. Replace those files to change the video." },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "min": 40, "max": 95, "step": 5, "unit": "vh",
+      "label": "Height (desktop)", "default": 70
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 35, "max": 90, "step": 5, "unit": "vh",
+      "label": "Height (mobile)", "default": 60
+    },
+    { "type": "header", "content": "Overlay" },
+    { "type": "color", "id": "overlay_color", "label": "Overlay color", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 5, "unit": "%", "label": "Overlay opacity", "default": 25 },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "BUILT FOR PERFORMANCE" },
+    {
+      "type": "select", "id": "heading_level", "label": "Heading style", "default": "h1",
+      "options": [
+        { "value": "h1", "label": "H1 (largest)" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Premium aftermarket parts & styling" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Now" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    {
+      "type": "select", "id": "text_alignment", "label": "Text alignment", "default": "text-center",
+      "options": [
+        { "value": "text-left", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select", "id": "vertical_align", "label": "Vertical position", "default": "center",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Middle" },
+        { "value": "flex-end", "label": "Bottom" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Hero video" }
+  ]
+}
+{% endschema %}
